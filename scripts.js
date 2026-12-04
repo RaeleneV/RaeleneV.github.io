@@ -78,31 +78,23 @@
   'use strict';
   var root = document.documentElement;
 
-  function isDark() {
-    return root.dataset.theme
-      ? root.dataset.theme === 'dark'
-      : !(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-  }
-
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
-  } catch (e) {}
-
   function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
-
   ready(function () {
-    /* Light / dark toggle */
     var t = document.getElementById('tog');
-    if (t) {
-      var paint = function () { t.textContent = isDark() ? '\u263E' : '\u2600'; t.setAttribute('aria-pressed', String(isDark())); };
-      t.addEventListener('click', function () {
-        root.dataset.theme = isDark() ? 'light' : 'dark';
-        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-        paint();
-      });
-      paint();
+    function paint() {
+      var midnight = root.dataset.palette === 'midnight';
+      var label = midnight ? 'Switch to Crimson Architecture' : 'Switch to Midnight Botanical';
+      if (t) { t.textContent = midnight ? 'Crimson' : 'Midnight'; t.setAttribute('aria-label', label); t.title = label; }
+      var logo = midnight ? 'assets/images/rvd-logo.png' : 'assets/images/crimson-logo.png';
+      document.querySelectorAll('img.logo-img').forEach(function (img) { img.src = logo; });
+      var favicon = document.querySelector('link[rel="icon"]'); if (favicon) favicon.href = logo;
+      var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = midnight ? '#090813' : '#08090D';
     }
+    if (t) t.addEventListener('click', function () {
+      window.rvdTheme(root.dataset.palette === 'midnight' ? 'crimson' : 'midnight', true);
+      paint();
+    });
+    paint();
 
     /* Mobile menu */
     var n = document.getElementById('nav'), m = document.getElementById('menu');
