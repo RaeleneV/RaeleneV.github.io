@@ -1,357 +1,311 @@
-/* ============================================
-   RAELENE VALESKA DOOKKOO — SHARED SCRIPTS
-   ============================================ */
-
-/* ---- LIGHTBOX ---- */
-function openLightbox(src, title, subtitle, isVideo) {
-  const overlay = document.getElementById('lightbox');
-  const mediaWrap = document.getElementById('lightbox-media-wrap');
-  mediaWrap.innerHTML = '';
-
-  if (isVideo) {
-    const vid = document.createElement('video');
-    vid.src      = src;
-    vid.controls = true;
-    vid.autoplay = true;
-    vid.className = 'lightbox-media';
-    mediaWrap.appendChild(vid);
-  } else {
-    const img = document.createElement('img');
-    img.src       = src;
-    img.alt       = title;
-    img.className = 'lightbox-media';
-    mediaWrap.appendChild(img);
-  }
-
-  /* Use textContent — never innerHTML — for user-visible strings */
-  document.getElementById('lightbox-title').textContent    = title;
-  document.getElementById('lightbox-subtitle').textContent = subtitle;
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  var lb = document.getElementById('lightbox');
-  if (!lb) return;                                  // pages without a lightbox (e.g. home)
-  lb.classList.remove('open');
-  document.body.style.overflow = '';
-  document.getElementById('lightbox-media-wrap').innerHTML = '';
-}
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-/* ---- VIDEO AUTOPLAY ON HOVER ---- */
-document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.card-media video').forEach(video => {
-    const p = video.closest('.card-media');
-    p.addEventListener('mouseenter', () => video.play());
-    p.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
-  });
-
-  if (document.getElementById('kanban-board')) loadKanban();
-});
-
-/* ---- LIVE KANBAN — VIA VERCEL PROXY ---- */
-const COLUMNS = [
-  { key: 'Todo',            emoji: '📥', label: 'To-Do'           },
-  { key: 'In Progress',     emoji: '🔄', label: 'In Progress'     },
-  { key: 'Back Burner',     emoji: '🔥', label: 'Back Burner'     },
-  { key: 'Needs Reviewing', emoji: '👀', label: 'Needs Reviewing'  },
-  { key: 'Done',            emoji: '✅', label: 'Done'            },
-];
-
-async function loadKanban() {
-  const PROXY_URL = 'https://kanban-proxy.vercel.app/api/kanban';
-
-  try {
-    /* Send an empty POST — the proxy ignores the body and uses its own hardcoded query */
-    const res = await fetch(PROXY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: '{}'
-    });
-
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const data = await res.json();
-    if (data.errors) throw new Error(data.errors[0].message);
-
-    const items = data.data.user.projectV2.items.nodes;
-    const grouped = {};
-    COLUMNS.forEach(c => grouped[c.key] = []);
-
-    items.forEach(item => {
-      const title = item.content?.title;
-      if (!title) return;
-      const status = item.fieldValues.nodes
-        .find(f => f.field?.name === 'Status')?.name || 'Todo';
-      if (grouped[status] !== undefined) grouped[status].push(title);
-    });
-
-    renderKanban(grouped);
-
-  } catch (err) {
-    console.warn('Kanban load failed:', err.message);
-    document.getElementById('kanban-loading').style.display = 'none';
-    document.getElementById('kanban-error').style.display   = 'block';
-  }
-}
-
-function renderKanban(grouped) {
-  const board   = document.getElementById('kanban-board');
-  const loading = document.getElementById('kanban-loading');
-  loading.style.display = 'none';
-  board.style.display   = 'grid';
-
-  /* Build each column using DOM methods — no raw HTML injection */
-  board.innerHTML = '';
-
-  COLUMNS.forEach(col => {
-    const cards = grouped[col.key] || [];
-
-    /* Column wrapper */
-    const colEl = document.createElement('div');
-
-    /* Column header */
-    const header = document.createElement('div');
-    header.style.cssText = `font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
-      font-weight:500;color:var(--navy);padding-bottom:0.75rem;
-      border-bottom:2px solid var(--crimson);margin-bottom:0.75rem;`;
-
-    /* Label — set via textContent, not innerHTML */
-    const labelSpan = document.createElement('span');
-    labelSpan.textContent = `${col.emoji} ${col.label}`;
-
-    /* Count badge */
-    const badge = document.createElement('span');
-    badge.style.cssText = `float:right;background:var(--paper-warm);border-radius:10px;
-      padding:1px 7px;font-size:0.65rem;color:var(--ink-muted);`;
-    badge.textContent = cards.length;
-
-    header.appendChild(labelSpan);
-    header.appendChild(badge);
-    colEl.appendChild(header);
-
-    if (cards.length === 0) {
-      const empty = document.createElement('div');
-      empty.style.cssText = 'font-size:0.75rem;color:var(--crimson-soft);font-style:italic;padding:0.4rem 0;';
-      empty.textContent = 'Empty';
-      colEl.appendChild(empty);
-    } else {
-      cards.forEach(title => {
-        const card = document.createElement('div');
-        card.style.cssText = `background:var(--white);border:1px solid var(--rule);
-          border-radius:2px;padding:0.6rem 0.75rem;font-size:0.78rem;
-          color:var(--ink-mid);margin-bottom:0.5rem;line-height:1.4;`;
-        /* textContent is XSS-safe — no escaping function needed */
-        card.textContent = title;
-        colEl.appendChild(card);
-      });
-    }
-
-    board.appendChild(colEl);
-  });
-}
-
 /* =========================================================
-   MOBILE BURGER MENU + PARALLAX + SCROLL REVEAL
-   >>> Paste at the very END of scripts.js <<<
-   Everything is injected by JS, so no HTML changes are needed.
+   USABILITY: collapsible module descriptions + year toolbar
    ========================================================= */
 (function () {
   'use strict';
+  function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
 
-  var BURGER_BP = 860;   // keep in sync with the media query in style.css
-  var reduceMotion = window.matchMedia &&
-                     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ready(function () {
+    var descs = document.querySelectorAll('.projects-grid .card-desc');
+    var toggles = [];
 
-  /* ---------- 1. BURGER MENU ---------- */
-  function initBurger() {
-    var nav   = document.querySelector('nav');
-    var links = nav && nav.querySelector('.nav-links');
-    if (!nav || !links || nav.querySelector('.nav-burger')) return;
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'nav-burger';
-    btn.setAttribute('aria-label', 'Toggle menu');
-    btn.setAttribute('aria-expanded', 'false');
-    links.id = links.id || 'primary-nav';
-    btn.setAttribute('aria-controls', links.id);
-    for (var i = 0; i < 3; i++) btn.appendChild(document.createElement('span'));
-    nav.appendChild(btn);
-
-    function isMobile() { return window.innerWidth <= BURGER_BP; }
-
-    function setOpen(open) {
-      nav.classList.toggle('nav-open', open);
+    function setState(desc, btn, open) {
+      desc.classList.toggle('is-clamped', !open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open) {
-        links.querySelectorAll('.nav-dropdown.open').forEach(function (d) {
-          d.classList.remove('open');
-        });
-      }
+      btn.textContent = open ? 'Show less' : 'Read more';
     }
 
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setOpen(!nav.classList.contains('nav-open'));
-    });
-
-    /* Portfolio sub-menu: tap to expand (mobile only; desktop keeps hover) */
-    links.querySelectorAll('.nav-dropdown-toggle').forEach(function (t) {
-      t.setAttribute('role', 'button');
-      t.setAttribute('tabindex', '0');
-      function toggle(e) {
-        if (!isMobile()) return;
-        e.preventDefault();
-        var li = t.parentElement;
-        li.classList.toggle('open');
-        t.setAttribute('aria-expanded', li.classList.contains('open') ? 'true' : 'false');
-      }
-      t.addEventListener('click', toggle);
-      t.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') toggle(e);
+    function setup() {
+      descs.forEach(function (d) {
+        if (d.dataset.clampInit) return;
+        d.classList.add('is-clamped');
+        if (d.scrollHeight <= d.clientHeight + 1) { d.classList.remove('is-clamped'); return; }   /* short enough: no toggle */
+        d.dataset.clampInit = '1';
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'read-more';
+        setState(d, b, false);
+        b.addEventListener('click', function () { setState(d, b, b.getAttribute('aria-expanded') !== 'true'); syncAll(); });
+        d.after(b);
+        toggles.push({ d: d, b: b });
       });
-    });
-
-    /* Close the panel after choosing a real link */
-    links.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a') : null;
-      if (a && !a.classList.contains('nav-dropdown-toggle') && isMobile()) setOpen(false);
-    });
-    document.addEventListener('click', function (e) {
-      if (nav.classList.contains('nav-open') && !nav.contains(e.target)) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-    window.addEventListener('resize', function () { if (!isMobile()) setOpen(false); });
-  }
-
-  /* ---------- 2. PARALLAX ---------- */
-  /* speed > 0 : drifts slower than the page (feels far away)
-     speed < 0 : drifts faster than the page (feels close)      */
-  var SHAPES = [
-    { cls: 'p-ring',  speed:  0.18 },
-    { cls: 'p-dot',   speed: -0.12 },
-    { cls: 'p-block', speed:  0.30 },
-    { cls: 'p-lines', speed: -0.06 }
-  ];
-
-  var items = [];
-  var heroEl = null;
-  var ticking = false;
-
-  function addLayer(host, dark) {
-    if (!host || host.querySelector(':scope > .parallax-layer')) return;
-    host.classList.add('has-parallax');
-    var layer = document.createElement('div');
-    layer.className = 'parallax-layer' + (dark ? ' is-dark' : '');
-    layer.setAttribute('aria-hidden', 'true');
-    SHAPES.forEach(function (s) {
-      var el = document.createElement('div');
-      el.className = 'p-shape ' + s.cls;
-      el.dataset.speed = s.speed;
-      layer.appendChild(el);
-    });
-    host.insertBefore(layer, host.firstChild);
-  }
-
-  /* Wrap the hero so the shapes can sit behind it */
-  function initHeroStage() {
-    var hero = document.querySelector('.hero-section');
-    if (!hero || hero.parentNode.classList.contains('hero-stage')) return null;
-    var stage = document.createElement('div');
-    stage.className = 'hero-stage';
-    hero.parentNode.insertBefore(stage, hero);
-    stage.appendChild(hero);
-    addLayer(stage, false);
-    return hero;
-  }
-
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight;
-    var scale = window.innerWidth < 768 ? 0.5 : 1;   // gentler on phones
-
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var r = it.host.getBoundingClientRect();
-      if (r.bottom < -150 || r.top > vh + 150) continue;      // off-screen: skip
-      var offset = (r.top + r.height / 2) - vh / 2;           // 0 when host is centred
-      var y = -offset * it.speed * scale;
-      it.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      buildToolbar();
     }
 
-    /* Hero text drifts down a touch and softly fades as you leave it */
-    if (heroEl) {
-      var sr = heroEl.parentNode.getBoundingClientRect();     // measure the un-moved wrapper
-      var p = Math.min(Math.max(-sr.top / (sr.height * 0.9), 0), 1);
-      heroEl.style.transform = 'translate3d(0,' + (p * 30).toFixed(1) + 'px,0)';
-      heroEl.style.opacity = (1 - p * 0.7).toFixed(2);
-    }
-  }
+    var allBtn = null;
+    function syncAll() { if (allBtn) allBtn.textContent = toggles.every(function (t) { return t.b.getAttribute('aria-expanded') === 'true'; }) ? 'Collapse all' : 'Expand all details'; }
 
-  function requestUpdate() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-
-  function initParallax() {
-    if (reduceMotion) return;
-    heroEl = initHeroStage();
-    addLayer(document.querySelector('#work'), true);          // "What I do" section
-    addLayer(document.querySelector('.year-banner'), true);   // year pages
-    items = Array.prototype.slice.call(document.querySelectorAll('.p-shape')).map(function (el) {
-      return { el: el, host: el.closest('.has-parallax'), speed: parseFloat(el.dataset.speed) || 0 };
-    });
-    update();
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-  }
-
-  /* ---------- 3. SCROLL REVEAL ---------- */
-  var REVEAL = [
-    '.section-label', '.section-title',
-    '.about-aside > div', '.about-text p',
-    '.project-card',
-    '#work .section-inner > div:last-child > div',
-    '#skills .section-inner > div:last-child > div',
-    '.contact-link'
-  ].join(',');
-
-  function initReveal() {
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-    var els = document.querySelectorAll(REVEAL);
-    if (!els.length) return;
-    document.documentElement.classList.add('js-reveal');
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        el.classList.add('is-visible');
-        io.unobserve(el);
-        /* Hand the element back to its normal styles once it has animated in,
-           so hover effects and transitions behave exactly as before */
-        setTimeout(function () {
-          el.classList.remove('reveal', 'is-visible');
-          el.style.removeProperty('--d');
-        }, 1200);
+    function buildToolbar() {
+      var banner = document.querySelector('.year-banner');
+      if (!banner || document.querySelector('.year-toolbar') || !toggles.length) return;
+      var secs = document.querySelectorAll('main section, body > section');
+      var bar = document.createElement('div'); bar.className = 'year-toolbar';
+      var inner = document.createElement('div'); inner.className = 'year-toolbar-inner';
+      var jump = document.createElement('div'); jump.className = 'jump'; jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Sections on this page');
+      var lbl = document.createElement('span'); lbl.className = 'jump-label'; lbl.textContent = 'Jump to'; jump.appendChild(lbl);
+      if (secs.length > 1) secs.forEach(function (s, i) {
+        var label = s.querySelector('.section-label'); if (!label) return;
+        s.id = s.id || 'sec-' + (i + 1);
+        var a = document.createElement('a'); a.href = '#' + s.id; a.textContent = label.textContent.replace('⭐', '').trim(); jump.appendChild(a);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      allBtn = document.createElement('button'); allBtn.type = 'button'; allBtn.className = 'toggle-all';
+      allBtn.addEventListener('click', function () {
+        var open = !toggles.every(function (t) { return t.b.getAttribute('aria-expanded') === 'true'; });
+        toggles.forEach(function (t) { setState(t.d, t.b, open); }); syncAll();
+      });
+      inner.append(jump, allBtn); bar.appendChild(inner); banner.after(bar); syncAll();
+    }
 
-    var counts = new Map();
-    Array.prototype.forEach.call(els, function (el) {
-      if (el.closest('.hero-section')) return;                // hero is already on screen
-      var group = el.parentElement.tagName === 'A' ? el.parentElement.parentElement : el.parentElement;
-      var n = counts.get(group) || 0;
-      counts.set(group, n + 1);
-      el.style.setProperty('--d', Math.min(n, 6) * 70 + 'ms'); // stagger siblings
-      el.classList.add('reveal');
-      io.observe(el);
-    });
-  }
+    /* A card linked from the coursework map should open fully */
+    function openTarget() {
+      var el = document.getElementById(location.hash.slice(1));
+      if (!el) return;
+      toggles.forEach(function (t) { if (el.contains(t.d)) setState(t.d, t.b, true); });
+    }
 
-  function init() { initBurger(); initParallax(); initReveal(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+    setup(); openTarget(); syncAll();
+    window.addEventListener('hashchange', openTarget);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setup(); openTarget(); });
+  });
 })();
+
+/* =========================================================
+   MIDNIGHT BOTANICAL THEME: header (menu + light/dark toggle),
+   sparkles, section numbers. Same behaviour as index.html.
+   Uses the same "theme" localStorage key as index.html, so the
+   chosen theme carries across every page.
+   ========================================================= */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  function isDark() {
+    return root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : !(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  }
+
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch (e) {}
+
+  function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+
+  ready(function () {
+    /* Light / dark toggle */
+    var t = document.getElementById('tog');
+    if (t) {
+      var paint = function () { t.textContent = isDark() ? '\u263E' : '\u2600'; t.setAttribute('aria-pressed', String(isDark())); };
+      t.addEventListener('click', function () {
+        root.dataset.theme = isDark() ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+        paint();
+      });
+      paint();
+    }
+
+    /* Mobile menu */
+    var n = document.getElementById('nav'), m = document.getElementById('menu');
+    if (n && m) {
+      m.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var o = n.classList.toggle('open');
+        m.setAttribute('aria-expanded', o);
+      });
+      n.addEventListener('click', function () { n.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); });
+      document.addEventListener('click', function (e) {
+        if (n.classList.contains('open') && !n.contains(e.target) && e.target !== m) { n.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); }
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { n.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); } });
+    }
+
+    /* Sparkles + big ghost section numbers (same look as index.html) */
+    var seed = 11;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var num = 0;
+    document.querySelectorAll('main section').forEach(function (sec) {
+      if (!sec.classList.contains('cx')) { num++; sec.setAttribute('data-n', '0' + num); }
+      for (var i = 0; i < 6; i++) {
+        var el = document.createElement('i'), z = 10 + rnd() * 16;
+        el.className = 'star spark bg';
+        el.setAttribute('aria-hidden', 'true');
+        el.style.cssText = 'top:' + (rnd() * 92).toFixed(1) + '%;left:' + (rnd() * 95).toFixed(1) +
+          '%;width:' + z.toFixed(0) + 'px;height:' + z.toFixed(0) + 'px;animation-delay:' +
+          (rnd() * 4).toFixed(1) + 's;animation-duration:' + (3 + rnd() * 3).toFixed(1) + 's';
+        sec.appendChild(el);
+      }
+    });
+  });
+})();
+
+/* ==========================================================
+   HOME PAGE — section eyebrow labels
+   Theme, navigation, sparkles and section numbering are
+   handled by the shared initialisation above.
+   ========================================================== */
+(function () {
+  'use strict';
+
+  function addSectionLabels() {
+    var labels = {
+      work: 'Selected work',
+      'what-i-do': 'What I do',
+      about: 'About',
+      portfolio: 'Portfolio',
+      coursework: 'Coursework map',
+      skills: 'Skills',
+      experience: 'Experience',
+      board: 'Project board',
+      contact: 'Contact'
+    };
+
+    Object.keys(labels).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (!section) return;
+
+      var heading = section.querySelector('h2');
+      if (!heading || heading.previousElementSibling?.classList.contains('eyebrow')) return;
+
+      var eyebrow = document.createElement('div');
+      eyebrow.className = 'eyebrow';
+      eyebrow.textContent = labels[id];
+      heading.parentNode.insertBefore(eyebrow, heading);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addSectionLabels);
+  } else {
+    addSectionLabels();
+  }
+})();
+
+// Accessible media viewer and on-demand project snapshot.
+document.addEventListener('DOMContentLoaded', () => {
+ const lb=document.getElementById('lightbox'); let previous;
+ if(lb){
+  lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Project media');
+  const close=()=>{lb.classList.remove('open'); document.body.style.overflow=''; lb.querySelector('#lightbox-media-wrap').replaceChildren(); previous?.focus();};
+  const open=card=>{previous=card; const media=document.createElement(card.dataset.lbVideo==='true'?'video':'img'); media.src=card.dataset.lbSrc; media.className='lightbox-media'; if(media.tagName==='VIDEO')media.controls=true;else media.alt=card.dataset.lbTitle||'Project media'; lb.querySelector('#lightbox-media-wrap').replaceChildren(media); lb.querySelector('#lightbox-title').textContent=card.dataset.lbTitle||''; lb.querySelector('#lightbox-subtitle').textContent=card.dataset.lbSub||''; lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.lightbox-close')?.focus();};
+  document.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lightbox-close'))close();else{const c=e.target.closest('[data-lb-src]');if(c)open(c);}});
+  document.addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...lb.querySelectorAll('button,a[href],video[controls],[tabindex="0"]')];if(f.length){if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}}}}else if(['Enter',' '].includes(e.key)&&e.target.matches('[data-lb-src]')){e.preventDefault();open(e.target);}});
+ }
+ const board=document.getElementById('kanban-board'); if(!board)return;
+ const status=document.getElementById('kanban-status'),retry=document.getElementById('kanban-retry');
+ async function load(){retry.hidden=true;status.textContent='Loading project snapshot…';const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
+ try{const res=await fetch('https://kanban-proxy.vercel.app/api/kanban',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();const items=data?.data?.user?.projectV2?.items?.nodes;if(data.errors||!Array.isArray(items))throw Error('Invalid response');const groups=new Map([['Todo',[]],['In Progress',[]],['Back Burner',[]],['Needs Reviewing',[]],['Done',[]]]);for(const item of items){const title=item?.content?.title;if(typeof title!=='string')continue;const key=item.fieldValues?.nodes?.find(f=>f?.field?.name==='Status')?.name||'Uncategorised';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(title);}board.replaceChildren();for(const [key,titles] of groups){const col=document.createElement('div'),head=document.createElement('h3');head.className='kanban-col-head';head.textContent=(key==='Back Burner'?'Planned':key)+' · '+titles.length;col.append(head);for(const title of titles.length?titles:['No items']){const card=document.createElement('p');card.className='kanban-card';card.textContent=title;col.append(card);}board.append(col);}status.textContent='Retrieved '+new Date().toLocaleString();}catch(e){status.textContent='Snapshot unavailable. Use the GitHub board link or retry.';retry.hidden=false;}finally{clearTimeout(timer);}}
+ retry.addEventListener('click',load);if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'200px'});observer.observe(document.getElementById('board'));}else load();
+});
+
+
+/* Selected work — accessible, manual, wrapping card carousel. */
+function initProjectCarousel() {
+  const section = document.getElementById('selected-work');
+  if (!section) return;
+  const deck = section.querySelector('.case-grid');
+  const cards = [...deck.querySelectorAll('.case-card')];
+  if (cards.length < 3) return;
+  const controls = section.querySelector('.project-controls');
+  const counter = section.querySelector('.project-counter');
+  const dots = section.querySelector('.project-dots');
+  const previous = section.querySelector('[data-project-prev]');
+  const next = section.querySelector('[data-project-next]');
+  let current = 0;
+  const wrap = index => (index + cards.length) % cards.length;
+  const titles = cards.map(card => card.querySelector('h3').textContent.trim());
+  const buttons = cards.map((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'project-dot';
+    button.setAttribute('aria-label', `Show project ${index + 1}: ${titles[index]}`);
+    button.addEventListener('click', () => show(index));
+    dots.append(button);
+    return button;
+  });
+  function show(index) {
+    current = wrap(index);
+    cards.forEach((card, i) => {
+      const active = i === current;
+      if (!active && card.contains(document.activeElement)) next.focus();
+      card.dataset.position = active ? 'active' : i === wrap(current - 1) ? 'prev' : i === wrap(current + 1) ? 'next' : 'hidden';
+      card.setAttribute('aria-hidden', String(!active));
+      card.querySelectorAll('a,button').forEach(link => { link.tabIndex = active ? 0 : -1; });
+      buttons[i].setAttribute('aria-current', String(active));
+    });
+    counter.textContent = `${current + 1} / ${cards.length} · ${titles[current]}`;
+  }
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  deck.addEventListener('click', event => {
+    const card = event.target.closest('.case-card');
+    if (!card || card.dataset.position === 'active') return;
+    event.preventDefault();
+    show(Number(card.dataset.projectIndex));
+  });
+  section.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    show(event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1 : current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  let start = null;
+  let swiped = false;
+  deck.addEventListener('touchstart', event => {
+    const touch = event.changedTouches[0];
+    start = { x: touch.clientX, y: touch.clientY };
+    swiped = false;
+  }, { passive: true });
+  deck.addEventListener('touchend', event => {
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      swiped = true;
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+  deck.addEventListener('touchcancel', () => { start = null; });
+  deck.addEventListener('click', event => {
+    if (swiped) { event.preventDefault(); event.stopImmediatePropagation(); swiped = false; }
+  }, true);
+  deck.addEventListener('pointerdown', event => { if (event.pointerType !== 'touch') swiped = false; });
+  deck.classList.add('is-stacked');
+  deck.setAttribute('role', 'region');
+  deck.setAttribute('aria-roledescription', 'carousel');
+  deck.setAttribute('aria-label', 'Selected projects');
+  controls.hidden = false;
+  section.querySelector('.project-hint').hidden = false;
+  show(0);
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initProjectCarousel);
+} else {
+  initProjectCarousel();
+}
+
+/* Homepage hero artwork parallax. No foreground movement. */
+function initHeroParallax() {
+  const hero = document.querySelector('body.home-page .hero');
+  if (!hero) return;
+  const motion = window.matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
+  let frame = 0;
+  function update() {
+    frame = 0;
+    hero.classList.toggle('hero-parallax', motion.matches);
+    if (!motion.matches) {
+      hero.style.removeProperty('--hero-parallax-y');
+      return;
+    }
+    const rect = hero.getBoundingClientRect();
+    const offset = Math.min(110, Math.max(0, -rect.top * .18));
+    hero.style.setProperty('--hero-parallax-y', `${offset}px`);
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  motion.addEventListener('change', schedule);
+  schedule();
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeroParallax, { once: true });
+} else { initHeroParallax(); }

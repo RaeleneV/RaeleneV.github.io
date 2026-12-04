@@ -1,493 +1,1363 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raelene Valeska Dookkoo — Portfolio</title>
-
-  <!-- Security headers 
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="X-Frame-Options" content="DENY" />
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
-
-  <!-- Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://kanban-proxy.vercel.app; frame-ancestors 'none'; base-uri 'self'; form-action 'none';" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Raelene Valeska Dookkoo — Portfolio" />
-  <meta property="og:description" content="Six years of multidisciplinary academic work spanning Multimedia, Computer Science and Informatics." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://RaeleneV.github.io" />
-
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <!-- ============ NAV ============ -->
-  <nav>
-    <a href="index.html" class="nav-name"><span class="nav-name-full">Raelene Valeska Dookkoo</span><span class="nav-name-short">Raelene Dookkoo</span></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li class="nav-dropdown">
-        <a class="nav-dropdown-toggle">Portfolio</a>
-        <div class="nav-dropdown-menu">
-          <a href="year1.html"><span class="menu-year">Year 1 · 2021</span><span class="menu-sub">Foundations</span></a>
-          <a href="year2.html"><span class="menu-year">Year 2 · 2022</span><span class="menu-sub">Creative &amp; Technical</span></a>
-          <a href="year3.html"><span class="menu-year">Year 3 · 2023</span><span class="menu-sub">Design &amp; Community</span></a>
-          <a href="year4.html"><span class="menu-year">Year 4 · 2024</span><span class="menu-sub">Informatics Transition</span></a>
-          <a href="year5.html"><span class="menu-year">Year 5 · 2025</span><span class="menu-sub">Advanced Informatics</span></a>
-          <a href="year6.html"><span class="menu-year">Year 6 · 2026</span><span class="menu-sub">Final Year</span></a>
-          <a href="personal.html"><span class="menu-year">Personal Projects</span><span class="menu-sub">Ongoing</span></a>
-        </div>
-      </li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="https://github.com/users/RaeleneV/projects/2/views/1" target="_blank" rel="noopener noreferrer">Board</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="CV_Raelene_Valeska_Dookkoo.pdf" download class="nav-cv">↓ CV</a></li>
-    </ul>
-  </nav>
-
-  <!-- ============ HERO ============ -->
-  <div class="hero-section" style="min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 2rem 4rem;max-width:960px;margin:0 auto;">
-    <div class="section-label" style="margin-bottom:1.5rem;color:var(--crimson);">BIS (Informatics) · University of Pretoria · Graduating November 2026</div>
-    <h1 class="hero-title" style="font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,4.2rem);line-height:1.15;color:var(--ink);margin-bottom:1.25rem;font-weight:400;">
-      I organise information.<br>I design <em style="font-style:italic;color:var(--crimson);">digital systems.</em><br>I build for people.
-    </h1>
-    <p style="font-size:1rem;color:var(--ink-mid);max-width:580px;line-height:1.85;margin-bottom:2.5rem;">
-      Informatics graduate with a background spanning systems analysis, information architecture, front-end development, and digital design. Open to roles in business analysis, systems analysis, UX, knowledge management, project coordination, and web development.
-    </p>
-    <div class="hero-buttons" style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="#work" class="btn btn-primary">View my work</a>
-      <a href="CV_Raelene_Valeska_Dookkoo.pdf" download class="btn btn-secondary">↓ Download CV</a>
-      <a href="https://github.com/users/RaeleneV/projects/2/views/1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">See what I'm working on ↗</a>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="Portfolio of Raelene Valeska Dookkoo — Information Science (Informatics) graduate from the University of Pretoria, with work across systems analysis, project coordination, web development and knowledge management." name="description"/>
+<meta content="#090813" name="theme-color"/>
+<meta content="Raelene Valeska Dookkoo — Portfolio" property="og:title"/>
+<meta content="Organised thinking, human-centred outcomes." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://raelenev.github.io/" property="og:url"/>
+<title>
+   Raelene Valeska Dookkoo — Portfolio
+  </title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="assets/images/rvd-logo.png" rel="icon" type="image/png"/>
+<meta content="https://raelenev.github.io/assets/images/social-preview.jpg" property="og:image"/><meta content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://kanban-proxy.vercel.app; base-uri 'self'; form-action 'none';" http-equiv="Content-Security-Policy"/><link href="https://raelenev.github.io/" rel="canonical"/></head>
+<body class="home-page"><a class="skip-link" href="#main-content">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a aria-label="Home" href="#home">
+<img alt="RvD" class="logo-img" src="assets/images/rvd-logo.png"/>
+</a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="menu" id="menu">
+     ☰
+    </button>
+<nav id="nav">
+<a class="on" href="#home">
+      Home
+     </a>
+<a href="#about">
+      About
+     </a>
+<a href="#selected-work">
+      Projects
+     </a>
+<a href="#skills">
+      Skills
+     </a>
+<a aria-label="Download 1 Master CV" href="Raelene_Dookkoo_CV_1_Master.pdf">
+      CV
+     </a>
+<a href="#contact">
+      Contact
+     </a>
+</nav>
+<button aria-label="Toggle light and dark mode" class="tog" id="tog">
+     ☾
+    </button>
+</div>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hello">
+      Hello, I’m
+     </div>
+<h1>
+      Raelene Valeska Dookkoo
+     </h1>
+<p class="role">Information Science (Informatics) Graduate</p>
+<p class="kick">
+      BIS (Informatics) · University of Pretoria · 2026
+     </p>
+<p class="tag">
+      organised thinking,
+      <br/>
+      human-centred outcomes.
+     </p>
+<p class="lede">I turn complex information and business requirements into structured processes, usable digital systems and practical solutions.</p>
+<div class="cta">
+<a class="btn p" href="#selected-work">Explore selected work →</a>
+<a aria-label="Download 1 Master CV" class="btn s" href="Raelene_Dookkoo_CV_1_Master.pdf">
+       Download CV
+       <span aria-hidden="true">
+        ↓
+       </span>
+</a>
+</div><div class="hero-proof"><span><strong>17</strong> distinctions</span><span><strong>93%</strong> project management</span><span><strong>6</strong> group projects led</span></div>
+<div class="scroll">
+      Scroll to explore
+     </div>
+<!--<a aria-label="Scroll down" class="down" href="#work">
+      ↓
+     </a>-->
+</div>
+</section><section class="s" id="selected-work"><div class="wrap"><h2>Selected <em>work.</em></h2><p class="sub">Academic and independent projects demonstrating how I analyse, organise and build.</p><div class="case-grid" id="selected-work-cards"><article aria-label="1 of 8: Vuka" class="case-card" data-project-index="0"><span aria-hidden="true" class="case-number">01</span><p class="case-meta">2026 · INL 370 · Team leader &amp; front-end developer</p><h3>Vuka</h3><p>Multilingual business guidance for small food businesses in Gauteng.</p><p class="case-meta">6-person team · 3 languages · 10 learning journeys</p><a href="project-vuka.html">Read Vuka case study →</a></article><article aria-label="2 of 8: RehabPlus" class="case-card" data-project-index="1"><span aria-hidden="true" class="case-number">02</span><p class="case-meta">2025 · INF 271 · Project manager</p><h3>RehabPlus</h3><p>Business and system requirements for a physiotherapy clinic case study.</p><p class="case-meta">5-person team · 60+ use case narratives · 3 sprints</p><a href="project-rehabplus.html">Read RehabPlus case study →</a></article><article aria-label="3 of 8: Neuroband" class="case-card" data-project-index="2"><span aria-hidden="true" class="case-number">03</span><p class="case-meta">2026 · INL 380 · Team leadership &amp; research</p><h3>Neuroband</h3><p>Competitive intelligence and a traceable SharePoint research repository.</p><p class="case-meta">150+ sources · 9 intelligence questions · 7-person team</p><a href="project-neuroband.html">Read Neuroband case study →</a></article><article aria-label="4 of 8: Time Capsule" class="case-card" data-project-index="3"><span aria-hidden="true" class="case-number">04</span><p class="case-meta">2026 · INL 340 · Team leader</p><h3>Time Capsule</h3><p>A searchable digital collection built in SharePoint.</p><p class="case-meta">7-person team · Metadata · Search &amp; filtering</p><a href="project-time-capsule.html">Read Time Capsule case study →</a></article><article aria-label="5 of 8: RescuePet" class="case-card" data-project-index="4"><span aria-hidden="true" class="case-number">05</span><p class="case-meta">Academic project · Individual development</p><h3>RescuePet</h3><p>ASP.NET MVC pet adoption and donation application.</p><p class="case-meta">C# · SQL Server · ASP.NET MVC</p><a href="project-rescuepet.html">Read RescuePet case study →</a></article><article aria-label="6 of 8: Keep That Gold Shining" class="case-card" data-project-index="5"><span aria-hidden="true" class="case-number">06</span><p class="case-meta">2023 · JCP 202 · Team leader</p><h3>Keep That Gold Shining</h3><p>Computer literacy education for rural high school learners.</p><p class="case-meta">91% result · 10+ classrooms · Community project</p><a href="project-community.html">Read Keep That Gold Shining case study →</a></article><article aria-label="7 of 8: Bicycle store management" class="case-card" data-project-index="6"><span aria-hidden="true" class="case-number">07</span><p class="case-meta">Academic project · Individual development</p><h3>Bicycle store management</h3><p>Database-driven store management and reporting.</p><p class="case-meta">ASP.NET MVC · Entity Framework · Async CRUD</p><a href="project-bicycle.html">Read Bicycle store management case study →</a></article><article aria-label="8 of 8: Hospital operations analysis" class="case-card" data-project-index="7"><span aria-hidden="true" class="case-number">08</span><p class="case-meta">2026 · INF 324 · Group project</p><h3>Hospital operations analysis</h3><p>Excel analysis of hospital operations data.</p><p class="case-meta">5,000+ rows · Excel · 5-person team</p><a href="project-hospital.html">Read Hospital operations analysis case study →</a></article></div><div class="project-controls" hidden=""><button aria-controls="selected-work-cards" aria-label="Previous project" class="project-arrow" data-project-prev="" type="button">←</button><div class="project-position"><p aria-atomic="true" aria-live="polite" class="project-counter"></p><div aria-label="Choose a project" class="project-dots"></div></div><button aria-controls="selected-work-cards" aria-label="Next project" class="project-arrow" data-project-next="" type="button">→</button></div><p class="project-hint" hidden="">Explore the collection using the arrows, side cards or swipe.</p></div></section>
+<!--<section class="s" id="work">
+    <div class="wrap">
+     <h2>
+      Selected
+      <em>
+       work.
+      </em>
+     </h2>
+     <p class="sub">
+      Projects where I led, analysed or organised. Full case studies are on the way.
+     </p>
+     <div class="wks">
+      <article class="wk">
+       <small>
+        Team lead · six-person team
+       </small>
+       <h3>
+        Vuka
+       </h3>
+       <p>
+        A multilingual website supporting small food businesses.
+       </p>
+       <div class="tg">
+        <span>
+         Web
+        </span>
+        <span>
+         Team lead
+        </span>
+        <span>
+         Multilingual
+        </span>
+       </div>
+      </article>
+      <article class="wk">
+       <small>
+        Team leader · JCP 202 · 91%
+       </small>
+       <h3>
+        Keep That Gold Shining
+       </h3>
+       <p>
+        A volunteer programme teaching computer literacy to rural high school students, with educational videos and awareness materials.
+       </p>
+       <div class="tg">
+        <span>
+         Community
+        </span>
+        <span>
+         Project management
+        </span>
+        <span>
+         Distinction
+        </span>
+       </div>
+      </article>
+      <article class="wk">
+       <small>
+        Analyst
+       </small>
+       <h3>
+        Hospital operations analysis
+       </h3>
+       <p>
+        Cleaning and analysing a dataset of more than 5,000 rows to surface trends and recommendations.
+       </p>
+       <div class="tg">
+        <span>
+         Data analysis
+        </span>
+        <span>
+         Excel
+        </span>
+        <span>
+         Research
+        </span>
+       </div>
+      </article>
+      <article class="wk">
+       <small>
+        Information architect
+       </small>
+       <h3>
+        SharePoint repositories
+       </h3>
+       <p>
+        Managed SharePoint repositories for team research and digital collections.
+       </p>
+       <div class="tg">
+        <span>
+         Information architecture
+        </span>
+        <span>
+         SharePoint
+        </span>
+        <span>
+         Metadata
+        </span>
+       </div>
+      </article>
+     </div>
     </div>
-    <div style="display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--rule);flex-wrap:wrap;">
-      <div><span style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);display:block;line-height:1;">6</span><span style="font-size:0.72rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Years of study</span></div>
-      <div><span style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);display:block;line-height:1;">30+</span><span style="font-size:0.72rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Modules completed</span></div>
-      <div><span style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);display:block;line-height:1;">91%</span><span style="font-size:0.72rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Top distinction</span></div>
-      <div><span style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);display:block;line-height:1;">3</span><span style="font-size:0.72rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Disciplines</span></div>
-    </div>
-  </div>
-
-
-  <!-- ============ WHAT I DO ============ -->
-  <section id="work" style="background:var(--navy);padding:4rem 2rem;">
-    <div class="section-inner">
-      <div class="section-label" style="color:var(--crimson-soft);">What I do</div>
-      <h2 class="section-title" style="color:var(--white);margin-bottom:2rem;">Four areas. One thread.<br><em style="font-style:italic;color:var(--crimson-soft);font-family:'DM Serif Display',serif;">Making information work.</em></h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.5rem;">
-
-        <div style="border:1px solid rgba(255,255,255,0.08);border-top:3px solid var(--crimson);padding:1.5rem;border-radius:3px;background:rgba(255,255,255,0.03);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;">01</div>
-          <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);font-weight:400;margin-bottom:0.6rem;">Information &amp; Systems</h3>
-          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7;">Structuring complex information into organised, usable systems. Requirements analysis, information architecture, systems analysis, database design, and knowledge management.</p>
-        </div>
-
-        <div style="border:1px solid rgba(255,255,255,0.08);border-top:3px solid var(--crimson);padding:1.5rem;border-radius:3px;background:rgba(255,255,255,0.03);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;">02</div>
-          <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);font-weight:400;margin-bottom:0.6rem;">UX &amp; Design</h3>
-          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7;">Designing digital experiences that are clear, functional and visually considered. Visual hierarchy, wireframing, responsive design, usability evaluation, and digital publishing.</p>
-        </div>
-
-        <div style="border:1px solid rgba(255,255,255,0.08);border-top:3px solid var(--crimson);padding:1.5rem;border-radius:3px;background:rgba(255,255,255,0.03);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;">03</div>
-          <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);font-weight:400;margin-bottom:0.6rem;">Development</h3>
-          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7;">Building functional front-end solutions and digital tools. HTML, CSS, JavaScript, C#, APIs, Git/GitHub, MVC architecture, and responsive web development.</p>
-        </div>
-
-        <div style="border:1px solid rgba(255,255,255,0.08);border-top:3px solid var(--crimson);padding:1.5rem;border-radius:3px;background:rgba(255,255,255,0.03);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;">04</div>
-          <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);font-weight:400;margin-bottom:0.6rem;">Project &amp; Collaboration</h3>
-          <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7;">Leading teams and keeping projects organised from brief to delivery. Jira, GitHub Kanban, documentation, requirements gathering, task delegation, and stakeholder communication.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="section-alt">
-    <div class="section-inner">
-      <div class="section-label">About</div>
-      <h2 class="section-title">Organised thinking,<br>human-centred outcomes.</h2>
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start;">
-
-        <!-- LEFT: crimson-line aside -->
-        <div class="about-aside">
-          <div style="border-left:2px solid var(--crimson);padding-left:1.25rem;margin-bottom:1.75rem;">
-            <h4 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);margin-bottom:0.4rem;font-weight:500;">Currently</h4>
-            <p style="font-size:0.88rem;color:var(--ink-mid);line-height:1.6;">Final year · BIS Information Science (Informatics)<br>University of Pretoria · Graduating November 2026</p>
-            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.5rem;line-height:1.6;">Building front-end skills · Deepening systems analysis · Exploring UX/UI and information architecture · Seeking graduate and internship opportunities</p>
-          </div>
-          <div style="border-left:2px solid var(--crimson);padding-left:1.25rem;margin-bottom:1.75rem;">
-            <h4 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);margin-bottom:0.4rem;font-weight:500;">Background</h4>
-            <p style="font-size:0.88rem;color:var(--ink-mid);line-height:1.6;">Computer Science · Multimedia · Information Science · Informatics</p>
-          </div>
-          <div style="border-left:2px solid var(--crimson);padding-left:1.25rem;margin-bottom:1.75rem;">
-            <h4 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);margin-bottom:0.4rem;font-weight:500;">Certificates</h4>
-            <p style="font-size:0.88rem;color:var(--ink-mid);line-height:1.6;">Personal &amp; Company Income Tax · Udemy · 2024<br>Next-Generation Cyber Security · Huawei · 2024</p>
-          </div>
-          <div style="border-left:2px solid var(--crimson);padding-left:1.25rem;margin-bottom:1.75rem;">
-            <h4 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);margin-bottom:0.4rem;font-weight:500;">Location</h4>
-            <p style="font-size:0.88rem;color:var(--ink-mid);">Pretoria, South Africa</p>
-          </div>
-          <div style="border-left:2px solid var(--crimson);padding-left:1.25rem;">
-            <h4 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);margin-bottom:0.4rem;font-weight:500;">This portfolio</h4>
-            <p style="font-size:0.82rem;color:var(--ink-muted);line-height:1.6;">Repositories are private to protect assessable work. Descriptions are public. Full access available on request to verified employers.</p>
-          </div>
-        </div>
-
-        <!-- RIGHT: bio text -->
-        <div class="about-text">
-          <p style="color:var(--ink-mid);margin-bottom:1.1rem;font-size:0.95rem;line-height:1.8;">I structure complex information and turn it into organised, usable digital systems and experiences. Whether that means designing an information architecture, analysing system requirements, coordinating a project team, or building a front-end interface — my focus is always on making things clear, functional and fit for purpose.</p>
-          <p style="color:var(--ink-mid);margin-bottom:1.1rem;font-size:0.95rem;line-height:1.8;">My academic path moved through Computer Science, Multimedia, and into Informatics — building a genuinely multidisciplinary base across web development, visual design, systems analysis, database management, and knowledge management. I consistently step into leadership and coordination roles across team projects.</p>
-          <p style="color:var(--ink-mid);margin-bottom:1.1rem;font-size:0.95rem;line-height:1.8;">Outside of university I manage operations and documentation for a family business — applying information management and process thinking in a real operational context. I also led a community volunteer team delivering computer literacy to rural high school students, graded 91% as a formal WIL module.</p>
-          <p style="color:var(--ink-mid);font-size:0.95rem;line-height:1.8;">I am open to graduate opportunities and internships in business analysis, systems analysis, information and knowledge management, UX/design, project coordination, and web development. I learn fast, document well, and care about getting the structure right before anything else.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ YEAR CARDS ============ -->
-  <section id="portfolio" style="scroll-margin-top:56px;">
-    <div class="section-inner">
-      <div class="section-label">Portfolio</div>
-      <h2 class="section-title">Six years of work,<br>organised by year.</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;">
-
-        <a href="year1.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--navy);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">01</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">Complete</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">2021</div>
-              <div class="card-title">Year 1 — Foundations</div>
-              <div class="card-desc">Semester 1 in BSc Computer Science, Semester 2 in BIS Multimedia. Academic information management, programming, mathematics, statistics, and Information Science fundamentals.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">AIM 111/121</span><span class="tag">COS 132</span><span class="tag">INL 120/140</span><span class="tag">WTW 152</span><span class="tag">STK 110</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="year2.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--navy);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">02</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">Complete</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">2022</div>
-              <div class="card-title">Year 2 — Creative &amp; Technical</div>
-              <div class="card-desc">Web development with HTML &amp; CSS, interactive multimedia, Information Science, visual design, and digital publishing.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">IMY 110/211</span><span class="tag">INL 110</span><span class="tag">VIO 102</span><span class="tag">PUB 210</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="year3.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--navy);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">03</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">Complete</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">2023</div>
-              <div class="card-title">Year 3 — Design &amp; Community</div>
-              <div class="card-desc">Advanced web technologies, advanced visual design, operating systems, and a community-based project graded 91% with distinction.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">JCP 202 ⭐</span><span class="tag">IMY 210</span><span class="tag">VIO 202</span><span class="tag">COS 122</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="year4.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--navy);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">04</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">Complete</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">2024</div>
-              <div class="card-title">Year 4 — Informatics Transition</div>
-              <div class="card-desc">Transitioned to BIS (Informatics). Programming, database design, systems analysis, information management, business management, and publishing.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">INF 154/164</span><span class="tag">INF 171</span><span class="tag">INL 130/240</span><span class="tag">OBS 114/124</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="year5.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--navy);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">05</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">Complete</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">2025</div>
-              <div class="card-title">Year 5 — Advanced Informatics</div>
-              <div class="card-desc">Database management, advanced programming, information seeking and retrieval, information organisation, and business management.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">INF 261 ⭐</span><span class="tag">INF 272</span><span class="tag">INL 210/220 ⭐</span><span class="tag">OBS 210</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="year6.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--navy);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">06</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">In progress</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">2026</div>
-              <div class="card-title">Year 6 — Final Year</div>
-              <div class="card-desc">Current trends in information systems, digital repositories, knowledge management, competitive intelligence, and work integrated learning with industry.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">INF 315 ⭐</span><span class="tag">INL 310 ⭐</span><span class="tag">INL 370 WIL</span><span class="tag">INF 324</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="personal.html" style="text-decoration:none;">
-          <div class="project-card" style="cursor:pointer;">
-            <div style="background:var(--crimson-deep);height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;">
-              <span style="font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,0.12);position:absolute;top:0.5rem;right:1rem;line-height:1;font-weight:400;">+</span>
-              <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;">Ongoing</span>
-            </div>
-            <div class="card-body">
-              <div class="card-code">Personal</div>
-              <div class="card-title">Personal Projects</div>
-              <div class="card-desc">Self-directed courses, certificates, and projects outside of university — including Tax and Cyber Security certifications.</div>
-              <div class="card-footer" style="margin-top:0.75rem;">
-                <span class="tag">Udemy</span><span class="tag">Huawei</span><span class="tag">Various</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS (dark) ============ -->
-  <section id="skills" class="section-dark">
-    <div class="section-inner">
-      <div class="section-label">Skills</div>
-      <h2 class="section-title">Built across three<br>disciplines over six years.</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
-
-        <div style="padding:2rem 1.5rem;background:var(--navy-mid);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);">Web Development</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;">
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>HTML &amp; CSS</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>JavaScript &amp; jQuery</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Responsive design</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Flexbox &amp; CSS Grid</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>MVC architecture</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Git &amp; GitHub</li>
-          </ul>
-        </div>
-
-        <div style="padding:2rem 1.5rem;background:var(--navy-mid);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);">Software Development</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;">
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>C# &amp; Visual Studio</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Object-oriented programming</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Windows Forms</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Debugging &amp; testing</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Advanced SQL</li>
-          </ul>
-        </div>
-
-        <div style="padding:2rem 1.5rem;background:var(--navy-mid);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);">Systems &amp; Information</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;">
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Systems analysis &amp; design</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>UML &amp; use case modelling</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>SDLC, Agile &amp; Waterfall</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Information architecture</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Knowledge management</li>
-          </ul>
-        </div>
-
-        <div style="padding:2rem 1.5rem;background:var(--navy-mid);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);">Design &amp; Publishing</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;">
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Visual design principles</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Adobe Photoshop &amp; Illustrator</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Adobe Animate &amp; InDesign</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Motion graphics &amp; animation</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Copy-editing &amp; layout</li>
-          </ul>
-        </div>
-
-        <div style="padding:2rem 1.5rem;background:var(--navy-mid);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);">Tools &amp; Platforms</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;">
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Microsoft 365 &amp; SharePoint</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Google Workspace</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Jira</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>GitHub Projects (Kanban)</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Adobe Acrobat</li>
-          </ul>
-        </div>
-
-        <div style="padding:2rem 1.5rem;background:var(--navy-mid);">
-          <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--crimson-soft);font-weight:500;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.08);">Project &amp; Collaboration</div>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;">
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Project leadership</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Team coordination</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Business process modelling</li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Documentation management</span></li>
-            <li style="font-size:0.83rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.5rem;"><span style="width:4px;height:4px;border-radius:50%;background:var(--crimson-soft);flex-shrink:0;display:inline-block;"></span>Stakeholder analysis</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience">
-    <div class="section-inner">
-      <div class="section-label">Experience</div>
-      <h2 class="section-title">Work beyond<br>the classroom.</h2>
-      <div style="display:flex;flex-direction:column;gap:2.5rem;">
-
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;">
-          <div>
-            <div style="font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;">2023</div>
-            <div style="font-size:0.85rem;color:var(--ink-mid);margin-top:0.25rem;">JCP 202 · University of Pretoria</div>
-          </div>
-          <div>
-            <h3 style="font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:0.5rem;">Team Leader — Keep That Gold Shining</h3>
-            <p style="font-size:0.88rem;color:var(--ink-mid);line-height:1.7;">Led a volunteer team delivering computer literacy education to high school students in a rural community. Planned, managed, and delivered the initiative from inception to completion — including goal setting, scheduling, task delegation, and stakeholder reporting. Produced educational videos and digital awareness materials. Graded 91% with distinction.</p>
-          </div>
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--rule);margin:0;">
-
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;">
-          <div>
-            <div style="font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;">2020 – Present</div>
-            <div style="font-size:0.85rem;color:var(--ink-mid);margin-top:0.25rem;">Dookkoo's Woodcraft</div>
-          </div>
-          <div>
-            <h3 style="font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:0.5rem;">Administrative Support</h3>
-            <p style="font-size:0.88rem;color:var(--ink-mid);line-height:1.7;">Managing invoicing, payment processing, financial records, and operational documentation for a small family business. Improved information organisation and document accessibility, contributing to more efficient workflows and reducing time spent locating critical business information.</p>
-          </div>
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--rule);margin:0;">
-
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;">
-          <div>
-            <div style="font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;">2014 – 2020</div>
-            <div style="font-size:0.85rem;color:var(--ink-mid);margin-top:0.25rem;">New Life Church &amp; RCS Primary School</div>
-          </div>
-          <div>
-            <h3 style="font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:0.5rem;">Volunteer</h3>
-            <p style="font-size:0.88rem;color:var(--ink-mid);line-height:1.7;">Sustained volunteer support across church and school settings over six years — contributing to childcare, leadership, administration, hospitality, and office coordination activities.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ KANBAN PREVIEW — LIVE FROM GITHUB ============ -->
-  <section id="kanban" class="section-alt">
-    <div class="section-inner">
-      <div class="section-label">Project board</div>
-      <h2 class="section-title">What I'm working on,<br>right now.</h2>
-      <div style="background:var(--crimson-light);border-left:3px solid var(--crimson);padding:0.9rem 1.1rem;margin-bottom:2rem;font-size:0.85rem;color:var(--crimson);border-radius:0 2px 2px 0;">
-        Live data pulled from GitHub Projects — updates automatically whenever the board changes.
-      </div>
-
-      <!-- Loading state -->
-      <div id="kanban-loading" style="text-align:center;padding:3rem 0;color:var(--ink-muted);font-size:0.85rem;">
-        Loading board data from GitHub...
-      </div>
-
-      <!-- Error state (hidden by default) -->
-      <div id="kanban-error" style="display:none;background:#fff5f5;border-left:3px solid #e53e3e;padding:0.9rem 1.1rem;font-size:0.85rem;color:#c53030;border-radius:0 2px 2px 0;">
-        Could not load board data right now.
-        <a href="https://github.com/users/RaeleneV/projects/2/views/1" target="_blank" style="color:var(--accent);" rel="noopener noreferrer">View directly on GitHub →</a>
-      </div>
-
-      <!-- Board — populated dynamically by scripts.js -->
-      <div id="kanban-board" style="display:none;grid-template-columns:repeat(5,1fr);gap:1rem;"></div>
-
-      <a href="https://github.com/users/RaeleneV/projects/2/views/1" target="_blank" style="display:inline-block;margin-top:1.5rem;font-size:0.82rem;color:var(--accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;" rel="noopener noreferrer">View full board on GitHub →</a>
-    </div>
-  </section>
-
-    <!-- ============ CONTACT ============ -->
-  <section id="contact" class="section-dark">
-    <div class="section-inner">
-
-      <!-- Intro paragraph — full width, flows like text on all screens -->
-      <div class="section-label">Contact</div>
-      <h2 class="section-title">Let's connect.</h2>
-      <p style="font-size:0.95rem;color:var(--ink-mid);line-height:1.9;max-width:640px;margin-bottom:0.75rem;">
-        I'm currently completing my final year at the University of Pretoria, graduating November 2026. Open to graduate opportunities, internships, and collaborations in information science, systems analysis, or digital content roles.
+   </section>-->
+<section class="s" id="what-i-do">
+<div class="wrap">
+<h2>
+      Six areas. One thread.
+      <em>
+       Making information work.
+      </em>
+</h2>
+<div class="ar2s">
+<div class="ar2">
+<small>
+        01
+       </small>
+<h3>
+        Project Coordination &amp; Business Analysis
+       </h3>
+<p>
+        Turning project goals and business requirements into structured work. Roadmaps, task coordination, process modelling, use cases, documentation and stakeholder updates.
+       </p>
+<a aria-label="Download 2 Project Coordination Business Analysis CV" class="btn s" href="Raelene_Dookkoo_CV_2_Project_Coordination_Business_Analysis.pdf">
+        Tailored CV ↓
+       </a>
+</div>
+<div class="ar2">
+<small>
+        02
+       </small>
+<h3>
+        Systems Analysis &amp; Digital Solutions
+       </h3>
+<p>
+        Analysing requirements and modelling how systems should work through UML, use case narratives, activity diagrams, wireframes, database design and system specifications.
+       </p>
+<a aria-label="Download 3 Systems Analysis Digital Solutions CV" class="btn s" href="Raelene_Dookkoo_CV_3_Systems_Analysis_Digital_Solutions.pdf">
+        Tailored CV ↓
+       </a>
+</div>
+<div class="ar2">
+<small>
+        03
+       </small>
+<h3>
+        Web &amp; Application Development
+       </h3>
+<p>
+        Building responsive websites and database-driven applications using HTML, CSS, JavaScript, C#, ASP.NET MVC, SQL Server and REST APIs.
+       </p>
+<a aria-label="Download 5 Web Development Digital Experience CV" class="btn s" href="Raelene_Dookkoo_CV_5_Web_Development_Digital_Experience.pdf">
+        Tailored CV ↓
+       </a>
+</div>
+<div class="ar2">
+<small>
+        04
+       </small>
+<h3>
+        Information &amp; Knowledge Management
+       </h3>
+<p>
+        Making information easier to find, understand and use through information architecture, metadata, taxonomies, classification, digital repositories and document organisation.
+       </p>
+<a aria-label="Download 4 Information Knowledge Management CV" class="btn s" href="Raelene_Dookkoo_CV_4_Information_Knowledge_Management.pdf">
+        Tailored CV ↓
+       </a>
+</div>
+<div class="ar2">
+<small>
+        05
+       </small>
+<h3>
+        Research &amp; Competitive Intelligence
+       </h3>
+<p>
+        Finding and evaluating information, organising evidence, analysing data and translating findings into clear reports, comparisons and recommendations.
+       </p>
+<a aria-label="Download 6 Research Competitive Intelligence CV" class="btn s" href="Raelene_Dookkoo_CV_6_Research_Competitive_Intelligence.pdf">
+        Tailored CV ↓
+       </a>
+</div>
+<div class="ar2">
+<small>
+        06
+       </small>
+<h3>
+        Digital Design &amp; User Experience
+       </h3>
+<p>
+        Creating clear, usable digital experiences through wireframing, visual hierarchy, navigation design, responsive layouts, usability evaluation and digital publishing.
+       </p>
+<a aria-label="Download 5 Web Development Digital Experience CV" class="btn s" href="Raelene_Dookkoo_CV_5_Web_Development_Digital_Experience.pdf">
+        Tailored CV ↓
+       </a>
+</div>
+</div>
+</div>
+</section>
+<section class="s" id="about">
+<div class="wrap two">
+<div>
+<h2>
+       Organised thinking,
+       <em>
+        human-centred outcomes.
+       </em>
+</h2>
+<p>
+       Information Science (Informatics) graduate with a multidisciplinary foundation in systems analysis, project coordination, web development, information and knowledge management, and research. I work across people, information and technology — from understanding a problem and organising its requirements to coordinating the work and building practical digital solutions.
       </p>
-      <p style="font-size:0.95rem;color:var(--ink-mid);line-height:1.9;max-width:640px;margin-bottom:2rem;">
-        Full project files are available on request to verified employers. Download my CV below for a full overview of my experience and skills.
+<p>
+       I work at the intersection of information, systems and technology. My Informatics background combines analytical and technical work with information organisation, research, design and project coordination. I enjoy understanding how something works, identifying what needs to improve, and giving the solution enough structure to work in practice.
       </p>
-      <a href="CV_Raelene_Valeska_Dookkoo.pdf" download class="btn btn-primary" style="display:inline-block;margin-bottom:3rem;">↓ Download CV</a>
+<details class="more">
+<summary>
+        Read more
+       </summary>
+<p>
+        Across six years of study, I moved through Multimedia, Computer Science and Information Science (Informatics). That path brought together visual communication and digital publishing, programming and databases, systems analysis, information architecture, knowledge management and competitive intelligence.
+       </p>
+<p>
+        My project work includes leading a six-person team to deliver Vuka, a multilingual website supporting small food businesses; managing SharePoint repositories for team research and digital collections; modelling business and system requirements; developing web applications; and analysing a hospital operations dataset of more than 5,000 rows.
+       </p>
+<p>
+        Outside my studies, I support the administration of a small business, including preparing quotations and invoices, assisting with supplier payments and organising business records. I also led a community project that delivered computer literacy education to rural high school students, earning 91%.
+       </p>
+<p>
+        I am interested in graduate opportunities across project coordination, business and systems analysis, digital solutions, web development, information and knowledge management, and research or competitive intelligence. The common thread is practical problem-solving: making information, processes and technology work better together.
+       </p>
+</details>
+</div>
+<aside class="facts">
+<h4>
+       Qualification
+      </h4>
+<p>
+       Bachelor of Information Science (Informatics) University of Pretoria · 2021–2026
+      </p>
+<p>
+       17 module distinctions · Highest distinction: Project Management (93%)
+      </p>
+<h4>
+       Academic path
+      </h4>
+<p>
+       Computer Science · Multimedia · Information Science / Informatics
+      </p>
+<h4>
+       Experience
+      </h4>
+<p>
+       Administrative Support · Dookkoo’s Woodcraft · 2020–Present
+      </p>
+<p>Quotation and invoice preparation, supplier payment assistance and records organisation.</p>
+<h4>
+       Certificates
+      </h4>
+<p>
+       Personal &amp; Company Income Tax · Udemy · 2024 Next-Generation Cyber Security · Huawei · 2024
+      </p>
+</aside>
+</div>
+</section>
+<section class="s" id="experience">
+<div class="wrap">
+<h2>
+      Work beyond
+      <em>
+       the classroom.
+      </em>
+</h2>
+<div class="tl">
+<div>
+<small>
+        2023 · JCP 202 · University of Pretoria
+       </small>
+<h3>
+        Team Leader — Keep That Gold Shining
+       </h3>
+<p>
+        Led a volunteer team delivering computer literacy education to rural high school students. Helped plan the programme, coordinate delivery and report progress to stakeholders, while producing educational videos and digital awareness materials. The project received 91%.
+       </p>
+</div>
+<div>
+<small>
+        2020 – Present · Dookkoo’s Woodcraft
+       </small>
+<h3>
+        Administrative Support
+       </h3>
+<p>
+        Manage invoicing, payment processing, financial records and operational documentation for a small business. Reorganised document storage and labelling to support accurate record-keeping and make information faster to retrieve.
+       </p>
+</div>
+<div>
+<small>
+        2014 – 2020 · New Life Church &amp; RCS Primary School
+       </small>
+<h3>
+        Volunteer
+       </h3>
+<p>
+        Volunteered with New Life Church and RCS Primary School between 2014 and 2020, supporting activities across church and school settings.
+       </p>
+</div>
+</div>
+</div>
+</section><section class="s" id="skills">
+<div class="wrap">
+<h2>
+      A multidisciplinary toolkit.
+      <em>
+       Applied to practical problems.
+      </em>
+</h2>
+<div class="skills skills-spaced">
+<div>
+<h3>
+        Web &amp; Application Development
+       </h3>
+<ul>
+<li>
+         HTML, CSS and responsive layouts
+        </li>
+<li>
+         JavaScript, jQuery and Bootstrap
+        </li>
+<li>
+         C# and ASP.NET MVC
+        </li>
+<li>
+         Entity Framework and LINQ
+        </li>
+<li>
+         REST APIs, JSON and XML
+        </li>
+<li>
+         Git, GitHub and deployment platforms
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Systems &amp; Business Analysis
+       </h3>
+<ul>
+<li>
+         Requirements analysis
+        </li>
+<li>
+         Business process modelling
+        </li>
+<li>
+         UML and use case narratives
+        </li>
+<li>
+         Activity diagrams and wireframes
+        </li>
+<li>
+         System specifications
+        </li>
+<li>
+         Database design and normalisation
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Information &amp; Knowledge Management
+       </h3>
+<ul>
+<li>
+         Information architecture
+        </li>
+<li>
+         Metadata, classification and taxonomy
+        </li>
+<li>
+         Document and records organisation
+        </li>
+<li>
+         Digital repositories and collections
+        </li>
+<li>
+         Information seeking and retrieval
+        </li>
+<li>
+         Knowledge capture and sharing
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Research &amp; Data Analysis
+       </h3>
+<ul>
+<li>
+         Desk research and source evaluation
+        </li>
+<li>
+         Competitive intelligence and SWOT
+        </li>
+<li>
+         Information synthesis and reporting
+        </li>
+<li>
+         Excel data cleaning and trend analysis
+        </li>
+<li>
+         SQL and relational database concepts
+        </li>
+<li>
+         Evidence-based recommendations
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Project Coordination &amp; Tools
+       </h3>
+<ul>
+<li>
+         Roadmap and milestone planning
+        </li>
+<li>
+         Task delegation and progress tracking
+        </li>
+<li>
+         Jira and Kanban boards
+        </li>
+<li>
+         GitHub and team collaboration
+        </li>
+<li>
+         SharePoint and Microsoft 365
+        </li>
+<li>
+         Google Workspace and Excel
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Design &amp; Digital Publishing
+       </h3>
+<ul>
+<li>
+         Wireframing and visual hierarchy
+        </li>
+<li>
+         Usability evaluation and navigation design
+        </li>
+<li>
+         Figma and Canva
+        </li>
+<li>
+         Photoshop and Illustrator
+        </li>
+<li>
+         InDesign and Adobe Animate
+        </li>
+<li>
+         Layout, typography and copy-editing
+        </li>
+</ul>
+</div>
+</div>
+</div>
+</section><section class="s" id="portfolio">
+<div class="wrap">
+<h2>Academic archive</h2>
+<p class="sub">Explore modules, results and selected work across my academic journey.</p>
+<div class="years">
+<a class="yc" href="year1.html">
+<div class="yh">
+<span class="yn">
+         01
+        </span>
+<span class="ys">
+         Complete
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         2021
+        </div>
+<h3>
+         Year 1 — Foundations
+        </h3>
+<p>
+         Semester 1 in BSc Computer Science, Semester 2 in BIS Multimedia. Academic information management, programming, mathematics, statistics, and Information Science fundamentals.
+        </p>
+<div class="tg">
+<span>
+          AIM 111/121
+         </span>
+<span>
+          COS 132
+         </span>
+<span>
+          INL 120/140
+         </span>
+<span>
+          WTW 152
+         </span>
+<span>
+          STK 110
+         </span>
+</div>
+<div class="cta2">
+         View year →
+        </div>
+</div>
+</a>
+<a class="yc" href="year2.html">
+<div class="yh">
+<span class="yn">
+         02
+        </span>
+<span class="ys">
+         Complete
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         2022
+        </div>
+<h3>
+         Year 2 — Creative &amp; Technical
+        </h3>
+<p>
+         Web development with HTML &amp; CSS, interactive multimedia, Information Science, visual design, and digital publishing.
+        </p>
+<div class="tg">
+<span>
+          IMY 110/211
+         </span>
+<span>
+          INL 110
+         </span>
+<span>
+          VIO 102
+         </span>
+<span>
+          PUB 210
+         </span>
+<span>
+          COS 151
+         </span>
+</div>
+<div class="cta2">
+         View year →
+        </div>
+</div>
+</a>
+<a class="yc" href="year3.html">
+<div class="yh">
+<span class="yn">
+         03
+        </span>
+<span class="ys">
+         Complete
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         2023
+        </div>
+<h3>
+         Year 3 — Design &amp; Community
+        </h3>
+<p>
+         Advanced web technologies, advanced visual design, operating systems, and a community-based project graded 91% with distinction.
+        </p>
+<div class="tg">
+<span>
+          JCP 202 ✦
+         </span>
+<span>
+          IMY 210
+         </span>
+<span>
+          VIO 202
+         </span>
+<span>
+          COS 122
+         </span>
+</div>
+<div class="cta2">
+         View year →
+        </div>
+</div>
+</a>
+<a class="yc" href="year4.html">
+<div class="yh">
+<span class="yn">
+         04
+        </span>
+<span class="ys">
+         Complete
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         2024
+        </div>
+<h3>
+         Year 4 — Informatics Transition
+        </h3>
+<p>
+         Transitioned to BIS (Informatics). Programming, database design, systems analysis, information management, business management, and publishing.
+        </p>
+<div class="tg">
+<span>
+          INF 154/164
+         </span>
+<span>
+          INF 171
+         </span>
+<span>
+          INL 130/240
+         </span>
+<span>
+          OBS 114/124
+         </span>
+</div>
+<div class="cta2">
+         View year →
+        </div>
+</div>
+</a>
+<a class="yc" href="year5.html">
+<div class="yh">
+<span class="yn">
+         05
+        </span>
+<span class="ys">
+         Complete
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         2025
+        </div>
+<h3>
+         Year 5 — Advanced Informatics
+        </h3>
+<p>
+         Database management, advanced programming, information seeking and retrieval, information organisation, and business management.
+        </p>
+<div class="tg">
+<span>
+          INF 261 ✦
+         </span>
+<span>
+          INF 271/272
+         </span>
+<span>
+          INL 210/220 ✦
+         </span>
+<span>
+          OBS 210
+         </span>
+</div>
+<div class="cta2">
+         View year →
+        </div>
+</div>
+</a>
+<a class="yc" href="year6.html">
+<div class="yh">
+<span class="yn">
+         06
+        </span>
+<span class="ys">
+         Complete
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         2026
+        </div>
+<h3>
+         Year 6 — Graduate
+        </h3>
+<p>
+         Advanced Informatics and Information Science work across systems, digital repositories, knowledge management, competitive intelligence, research and applied project delivery.
+        </p>
+<div class="tg">
+<span>
+          INF 315 ✦
+         </span>
+<span>
+          INL 310 ✦
+         </span>
+<span>
+          INL 370 WIL ✦
+         </span>
+<span>
+          INF 324
+         </span>
+</div>
+<div class="cta2">
+         View year →
+        </div>
+</div>
+</a>
+<a class="yc" href="personal.html">
+<div class="yh">
+<span class="yn">
+         +
+        </span>
+<span class="ys">
+         Ongoing
+        </span>
+</div>
+<div class="yb">
+<div class="yk">
+         Personal
+        </div>
+<h3>
+         Personal Projects
+        </h3>
+<p>
+         Independent digital work and self-directed learning beyond the university syllabus, including a personal portfolio, a job application tracker and professional certificates.
+        </p>
+<div class="tg">
+<span>
+          Udemy
+         </span>
+<span>
+          Huawei
+         </span>
+<span>
+          Various
+         </span>
+</div>
+<div class="cta2">
+         View projects →
+        </div>
+</div>
+</a>
+</div>
+</div>
+</section>
+<section class="s" id="coursework">
+<div class="wrap">
+<h2>
+      Where each skill
+      <em>
+       was built.
+      </em>
+</h2>
+<p class="sub">
+      Every module I’ve taken, grouped by discipline. Tap a module to jump to its write-up.
+     </p>
+<details class="more">
+<summary>
+       View coursework map
+      </summary>
+<div class="map">
+<div class="mc">
+<h3>
+         Information Science
+         <small>
+          15 modules
+         </small>
+</h3>
+<p>
+         Organising, retrieving and managing information and knowledge.
+        </p>
+<div class="mr">
+<b>
+          Y1
+         </b>
+<div>
+<a class="chip2" href="year1.html#AIM111" title="Academic Information Management 111">
+           AIM 111
+           <small>
+            85%
+           </small>
+</a>
+<a class="chip2" href="year1.html#AIM121" title="Academic Information Management 121">
+           AIM 121
+           <small>
+            77%
+           </small>
+</a>
+<a class="chip2" href="year1.html#ALL121" title="Academic Literacy for Information Technology 121">
+           ALL 121
+           <small>
+            75%
+           </small>
+</a>
+<a class="chip2" href="year1.html#INL120" title="Information Science 120">
+           INL 120
+           <small>
+            78%
+           </small>
+</a>
+<a class="chip2" href="year1.html#INL140" title="Information Science 140">
+           INL 140
+           <small>
+            79%
+           </small>
+</a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y2
+         </b>
+<div>
+<a class="chip2" href="year2.html#INL110" title="Information Science 110">
+           INL 110
+           <small>
+            83%
+           </small>
+</a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y4
+         </b>
+<div>
+<a class="chip2" href="year4.html#INL130" title="Information Science 130">
+           INL 130
+           <small>
+            78%
+           </small>
+</a>
+<a class="chip2" href="year4.html#INL240" title="Information Science 240">
+           INL 240
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y5
+         </b>
+<div>
+<a class="chip2" href="year5.html#INL210" title="Information Science 210">
+           INL 210
+           <small>
+            75%
+           </small>
+</a>
+<a class="chip2" href="year5.html#INL220" title="Information Science 220">
+           INL 220
+           <small>
+            81%
+           </small>
+</a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y6
+         </b>
+<div>
+<a class="chip2" href="year6.html#INL310" title="Information Science 310">
+           INL 310
+           <small>
+            83%
+           </small>
+</a>
+<a class="chip2" href="year6.html#INL320" title="Information Science 320">
+           INL 320
+          </a>
+<a class="chip2" href="year6.html#INL340" title="Information Science 340">
+           INL 340
+          </a>
+<a class="chip2" href="year6.html#INL380" title="Information Science 380">
+           INL 380
+          </a>
+<a class="chip2" href="year6.html#INL370" title="Information Science: Work Integrated Learning and Experience 370">
+           INL 370
+           <small>
+            82%
+           </small>
+</a>
+</div>
+</div>
+</div>
+<div class="mc">
+<h3>
+         Informatics
+         <small>
+          10 modules
+         </small>
+</h3>
+<p>
+         Programming, databases, systems analysis and information systems.
+        </p>
+<div class="mr">
+<b>
+          Y4
+         </b>
+<div>
+<a class="chip2" href="year4.html#INF154" title="Informatics 154">
+           INF 154
+           <small>
+            77%
+           </small>
+</a>
+<a class="chip2" href="year4.html#INF164" title="Informatics 164">
+           INF 164
+           <small>
+            75%
+           </small>
+</a>
+<a class="chip2" href="year4.html#INF171" title="Informatics 171">
+           INF 171
+          </a>
+<a class="chip2" href="year4.html#INF225" title="Informatics 225">
+           INF 225
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y5
+         </b>
+<div>
+<a class="chip2" href="year5.html#INF214" title="Informatics 214">
+           INF 214
+          </a>
+<a class="chip2" href="year5.html#INF261" title="Informatics 261">
+           INF 261
+           <small>
+            81%
+           </small>
+</a>
+<a class="chip2" href="year5.html#INF271" title="Informatics 271">
+           INF 271
+          </a>
+<a class="chip2" href="year5.html#INF272" title="Informatics 272">
+           INF 272
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y6
+         </b>
+<div>
+<a class="chip2" href="year6.html#INF315" title="Informatics 315">
+           INF 315
+           <small>
+            93%
+           </small>
+</a>
+<a class="chip2" href="year6.html#INF324" title="Informatics 324">
+           INF 324
+          </a>
+</div>
+</div>
+</div>
+<div class="mc">
+<h3>
+         Multimedia &amp; Design
+         <small>
+          8 modules
+         </small>
+</h3>
+<p>
+         Web technologies, visual design, publishing and interactive media.
+        </p>
+<div class="mr">
+<b>
+          Y1
+         </b>
+<div>
+<a class="chip2" href="year1.html#IMY120" title="Multimedia 120">
+           IMY 120
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y2
+         </b>
+<div>
+<a class="chip2" href="year2.html#IMY110" title="Multimedia 110">
+           IMY 110
+          </a>
+<a class="chip2" href="year2.html#IMY211" title="Multimedia 211">
+           IMY 211
+          </a>
+<a class="chip2" href="year2.html#VIO102" title="Visual Design 102">
+           VIO 102
+          </a>
+<a class="chip2" href="year2.html#PUB210" title="Publishing 210">
+           PUB 210
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y3
+         </b>
+<div>
+<a class="chip2" href="year3.html#IMY210" title="Multimedia 210">
+           IMY 210
+          </a>
+<a class="chip2" href="year3.html#VIO202" title="Visual Design 202">
+           VIO 202
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y4
+         </b>
+<div>
+<a class="chip2" href="year4.html#PUB220" title="Publishing 220">
+           PUB 220
+          </a>
+</div>
+</div>
+</div>
+<div class="mc">
+<h3>
+         Computer Science &amp; Mathematics
+         <small>
+          7 modules
+         </small>
+</h3>
+<p>
+         Programming foundations, operating systems, mathematics and statistics.
+        </p>
+<div class="mr">
+<b>
+          Y1
+         </b>
+<div>
+<a class="chip2" href="year1.html#COS132" title="Imperative Programming 132">
+           COS 132
+          </a>
+<a class="chip2" href="year1.html#WTW134" title="Mathematics 134">
+           WTW 134
+          </a>
+<a class="chip2" href="year1.html#WTW152" title="Mathematical Modelling 152">
+           WTW 152
+           <small>
+            78%
+           </small>
+</a>
+<a class="chip2" href="year1.html#STK110" title="Statistics 110">
+           STK 110
+          </a>
+<a class="chip2" href="year1.html#SCI154" title="Exploring the Universe 154">
+           SCI 154
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y2
+         </b>
+<div>
+<a class="chip2" href="year2.html#COS151" title="Introduction to Computer Science 151">
+           COS 151
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y3
+         </b>
+<div>
+<a class="chip2" href="year3.html#COS122" title="Operating Systems 122">
+           COS 122
+          </a>
+</div>
+</div>
+</div>
+<div class="mc">
+<h3>
+         Business Management
+         <small>
+          3 modules
+         </small>
+</h3>
+<p>
+         Logistics, operations and business fundamentals.
+        </p>
+<div class="mr">
+<b>
+          Y4
+         </b>
+<div>
+<a class="chip2" href="year4.html#OBS114" title="Business Management 114">
+           OBS 114
+          </a>
+<a class="chip2" href="year4.html#OBS124" title="Business Management 124">
+           OBS 124
+          </a>
+</div>
+</div>
+<div class="mr">
+<b>
+          Y5
+         </b>
+<div>
+<a class="chip2" href="year5.html#OBS210" title="Business Management 210">
+           OBS 210
+          </a>
+</div>
+</div>
+</div>
+<div class="mc">
+<h3>
+         Community &amp; Leadership
+         <small>
+          1 module
+         </small>
+</h3>
+<p>
+         Leading a real community project from planning to delivery.
+        </p>
+<div class="mr">
+<b>
+          Y3
+         </b>
+<div>
+<a class="chip2" href="year3.html#JCP202" title="Joint Community Project 202">
+           JCP 202
+           <small>
+            91%
+           </small>
+</a>
+</div>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="s" id="board">
 
-      <!-- Contact cards — stack vertically on mobile, 3 columns on desktop -->
-      <div class="contact-cards">
-        <a href="https://linkedin.com/in/raelene-dookkoo" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <div class="contact-link-icon">in</div>
-          <div>
-            <div class="contact-link-label">LinkedIn</div>
-            <div class="contact-link-value">linkedin.com/in/raelene-dookkoo</div>
-          </div>
-        </a>
-        <a href="mailto:raelenevdookkoo@gmail.com" class="contact-link">
-          <div class="contact-link-icon">@</div>
-          <div>
-            <div class="contact-link-label">Email</div>
-            <div class="contact-link-value">raelenevdookkoo@gmail.com</div>
-          </div>
-        </a>
-        <a href="https://github.com/RaeleneV" target="_blank" rel="noopener noreferrer" class="contact-link">
-          <div class="contact-link-icon">gh</div>
-          <div>
-            <div class="contact-link-label">GitHub</div>
-            <div class="contact-link-value">github.com/RaeleneV</div>
-          </div>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <span>© 2026 Raelene Valeska Dookkoo</span>
-    <div class="footer-links">
-      <a href="https://linkedin.com/in/raelene-dookkoo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/RaeleneV" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/users/RaeleneV/projects/2/views/1" target="_blank" rel="noopener noreferrer">Board</a>
-      <a href="CV_Raelene_Valeska_Dookkoo.pdf" download>Download CV</a>
-      <a href="mailto:raelenevdookkoo@gmail.com">Email</a>
-    </div>
-  </footer>
-
-  <script src="scripts.js"></script>
+<div class="wrap">
+<h2>
+      What I’m working on,
+      <em>
+       right now.
+      </em>
+</h2>
+<p class="sub">A snapshot of my GitHub Projects board, retrieved when this section loads.</p>
+<a class="btn p" href="https://github.com/users/RaeleneV/projects/2/views/1">
+      View full board on GitHub ↗
+     </a>
+<p aria-live="polite" class="board-status" id="kanban-status" role="status">Project snapshot loads when this section is visible.</p><button class="btn s" hidden="" id="kanban-retry" type="button">Retry snapshot</button><div class="kanban-grid" id="kanban-board"></div></div>
+</section>
+<section class="s cx" id="contact">
+<div class="wrap">
+<h2>
+      Let’s connect.
+     </h2>
+<p class="sub">
+      I am an Information Science (Informatics) graduate from the University of Pretoria, based in Pretoria, South Africa. I am open to graduate opportunities across project coordination, business and systems analysis, digital solutions, web development, information and knowledge management, and research.
+     </p>
+<p class="sub">
+      Selected academic and independent work is presented throughout this portfolio. Additional project files can be discussed on request. Download my CV for a focused overview of my experience and skills.
+     </p>
+<a aria-label="Download 1 Master CV" class="btn p" href="Raelene_Dookkoo_CV_1_Master.pdf">
+      Download Master CV ↓
+     </a>
+<div class="ccards">
+<a href="https://linkedin.com/in/raelene-dookkoo">
+<b>
+        in
+       </b>
+<span>
+        LinkedIn
+        <br/>
+<small>
+         linkedin.com/in/raelene-dookkoo
+        </small>
+</span>
+</a>
+<a href="mailto:raelenevdookkoo@gmail.com">
+<b>
+        @
+       </b>
+<span>
+        Email
+        <br/>
+<small>
+         raelenevdookkoo@gmail.com
+        </small>
+</span>
+</a>
+<a href="https://github.com/RaeleneV">
+<b>
+        gh
+       </b>
+<span>
+        GitHub
+        <br/>
+<small>
+         github.com/RaeleneV
+        </small>
+</span>
+</a>
+</div>
+<div class="foot">
+<div>
+<p class="k">
+        Keep in touch
+       </p>
+<a href="mailto:raelenevdookkoo@gmail.com">
+        raelenevdookkoo@gmail.com
+       </a>
+<p class="footer-copy">
+        © 2026 Raelene Valeska Dookkoo
+       </p>
+</div>
+<div>
+<h4>
+        Find me
+       </h4>
+<p>
+        Hatfield, Pretoria
+        <br/>
+        South Africa
+       </p>
+</div>
+<div>
+<h4>
+        Follow
+       </h4>
+<a href="https://linkedin.com/in/raelene-dookkoo">
+        LinkedIn
+       </a>
+<a href="https://github.com/RaeleneV">
+        GitHub
+       </a>
+<a href="https://github.com/users/RaeleneV/projects/2/views/1">
+        Project board
+       </a>
+</div>
+<div>
+<h4>
+        Menu
+       </h4>
+<a href="#home">
+        Home
+       </a>
+<a href="#about">
+        About
+       </a>
+<a href="#portfolio">
+        Portfolio
+       </a>
+<a href="#skills">
+        Skills
+       </a>
+<a href="#experience">
+        Experience
+       </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script defer="True" src="scripts.js">
+</script>
 </body>
 </html>
