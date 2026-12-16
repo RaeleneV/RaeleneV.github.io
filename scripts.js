@@ -1,5 +1,5 @@
 /* =========================================================
-   USABILITY: collapsible module descriptions + year toolbar
+   USABILITY: collapsible module descriptions, reflections + year toolbar
    ========================================================= */
 (function () {
   'use strict';
@@ -8,6 +8,7 @@
   ready(function () {
     var descs = document.querySelectorAll('.projects-grid .card-desc');
     var toggles = [];
+    var reflections = Array.from(document.querySelectorAll("details.reflection-details"));
 
     function setState(desc, btn, open) {
       desc.classList.toggle('is-clamped', !open);
@@ -32,11 +33,16 @@
     }
 
     var allBtn = null;
-    function syncAll() { if (allBtn) allBtn.textContent = toggles.every(function (t) { return t.b.getAttribute('aria-expanded') === 'true'; }) ? 'Collapse all' : 'Expand all details'; }
+    function allOpen() {
+      return toggles.every(function (t) { return t.b.getAttribute('aria-expanded') === 'true'; }) &&
+        reflections.every(function (d) { return d.open; });
+    }
+    function syncAll() { if (allBtn) allBtn.textContent = allOpen() ? 'Collapse all' : 'Expand all details'; }
+    reflections.forEach(function (d) { d.addEventListener('toggle', syncAll); });
 
     function buildToolbar() {
       var banner = document.querySelector('.year-banner');
-      if (!banner || document.querySelector('.year-toolbar') || !toggles.length) return;
+      if (!banner || document.querySelector('.year-toolbar') || (!toggles.length && !reflections.length)) return;
       var secs = document.querySelectorAll('main section, body > section');
       var bar = document.createElement('div'); bar.className = 'year-toolbar';
       var inner = document.createElement('div'); inner.className = 'year-toolbar-inner';
@@ -49,8 +55,10 @@
       });
       allBtn = document.createElement('button'); allBtn.type = 'button'; allBtn.className = 'toggle-all';
       allBtn.addEventListener('click', function () {
-        var open = !toggles.every(function (t) { return t.b.getAttribute('aria-expanded') === 'true'; });
-        toggles.forEach(function (t) { setState(t.d, t.b, open); }); syncAll();
+        var open = !allOpen();
+        toggles.forEach(function (t) { setState(t.d, t.b, open); });
+        reflections.forEach(function (d) { d.open = open; });
+        syncAll();
       });
       inner.append(jump, allBtn); bar.appendChild(inner); banner.after(bar); syncAll();
     }
@@ -60,6 +68,8 @@
       var el = document.getElementById(location.hash.slice(1));
       if (!el) return;
       toggles.forEach(function (t) { if (el.contains(t.d)) setState(t.d, t.b, true); });
+      reflections.forEach(function (d) { if (el.contains(d)) d.open = true; });
+      syncAll();
     }
 
     setup(); openTarget(); syncAll();

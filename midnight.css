@@ -865,3 +865,28 @@ body.home-page .yh:has(.journey-card-label) .ys{margin-top:auto}
 
 .reflection-panel{border-radius:18px;backdrop-filter:blur(9px)}
 body.home-page .journey-card-label{font-style:italic}
+
+/* Academic skills and accessible reflection disclosures. */
+.module-skills{margin:15px 0 0}
+.module-skills-label{font:500 11px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.module-skill-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.module-skill{font:500 12px/1.3 var(--sans);color:var(--ink);padding:5px 9px;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--ghost)}
+/* The preview is a real opening sentence; native details hides only the remainder. */
+.reflect-text .reflection-preview{display:block}
+.reflection-details{min-width:0;margin:4px 0 0}
+.reflection-details>summary{display:inline-flex;align-items:center;gap:0;min-height:32px;max-width:100%;list-style:none;font:600 13px/1.4 var(--sans);letter-spacing:.02em;font-style:normal;margin:0;padding:5px 1px}
+.reflection-details>summary::-webkit-details-marker{display:none}
+.reflection-details>summary::marker{content:""}
+.reflection-details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reflection-less-label,.reflection-details[open] .reflection-more-label{display:none}
+.reflection-details[open] .reflection-less-label{display:inline}
+.reflection-details[open]>summary::after{content:" ▴"}
+.reflection-context{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reflection-remainder{padding-top:4px;overflow-wrap:anywhere}
+.reflection-panel .reflection-details{margin-top:8px}
+.reflection-panel .reflection-remainder p+p{margin-top:16px}
+.degree-essay:has(.reflection-details){gap:2px}
+.degree-essay .reflection-details{margin-top:0}
+@media(max-width:600px){.module-skill-list{gap:5px}.module-skill{padding:5px 8px}.reflection-details>summary{min-height:40px}}
+
+.module-skill{border-radius:6px;background:rgba(187,165,222,.075)}

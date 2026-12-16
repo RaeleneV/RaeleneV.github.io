@@ -1,0 +1,6 @@
+ACADEMIC MODULE SKILLS & REFLECTION UPDATE
+Merge the six year pages, style.css, midnight.css and scripts.js into the root of the existing portfolio repository. Keep all other files, including index.html, theme.js, project pages, assets and CVs.
+
+All 44 module cards have skill tags. Reflections contain their original opening sentence followed by a native Read more/Show less disclosure. Year 1–6 closing reflections and the full degree reflection are also collapsible; the closing quotations stay visible. IMY211 has only skill tags because its reflection is blank.
+The existing Expand all details and linked module navigation now open the reflections too. Theme choices and module grades are unchanged.
+Skills are inferred from the documented course descriptions and existing project/reflection notes. They describe covered or developed skills, not professional proficiency.
