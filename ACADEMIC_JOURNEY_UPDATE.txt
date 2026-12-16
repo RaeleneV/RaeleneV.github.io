@@ -1,0 +1,6 @@
+Academic Journey update — merge overlay into existing portfolio repository.
+Based on RvD_Dual_Theme.zip (Crimson default; Midnight alternate).
+Replace the eight included HTML files and both CSS files. Keep the existing theme.js, scripts.js, assets, CVs and project case-study pages.
+Theme-specific labels use the existing data-palette state, so switching themes updates them instantly without additional JavaScript.
+Module/year wording is reconstructed from the available reflection notes and course descriptions, not a verbatim copy of every earlier draft. IMY211 remains blank because no personal recollection was available. Review the draft wording before publishing.
+The overall degree reflection is placed on Year 6, after the final-year reflection and before navigation/contact.

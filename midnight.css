@@ -841,3 +841,27 @@ body.home-page .footer-copy { margin-top: 28px; color: var(--mute); font-size: 1
 
 /* Shared theme switch label */
 #tog{width:auto;min-width:44px;padding:0 10px;white-space:nowrap;font-size:12px;letter-spacing:.04em}
+
+/* Academic journey: theme-aware labels and reflective closing sections. */
+.journey-label{display:inline}
+html[data-palette="midnight"] .journey-crimson,
+html:not([data-palette="midnight"]) .journey-midnight{display:none!important}
+body.home-page .yh:has(.journey-card-label){height:124px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;padding:20px}
+body.home-page .journey-card-label{font:500 clamp(25px,3vw,34px)/1.12 var(--serif);color:var(--ink);letter-spacing:0;max-width:100%;overflow-wrap:anywhere}
+body.home-page .yh:has(.journey-card-label) .ys{margin-top:auto}
+.year-banner-eyebrow>span{min-width:0;overflow-wrap:anywhere}
+.yr-switch a.yr{white-space:nowrap}
+.journey-reflection,.degree-reflection{padding:48px 0 24px}
+.journey-reflection::after,.degree-reflection::after{display:none}
+.reflection-panel{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(22px,4vw,48px);border:1px solid var(--line);border-top:2px solid var(--hot);background:var(--card);color:var(--ink);box-shadow:0 16px 36px rgba(0,0,0,.16)}
+.reflection-panel .section-label{margin-bottom:12px;letter-spacing:.14em;line-height:1.5}
+.reflection-panel h2{font:500 clamp(32px,5vw,50px)/1.12 var(--serif);margin:0 0 20px}
+.reflection-panel p{font:400 17px/1.75 var(--sans);color:var(--ink);max-width:69ch}
+.degree-essay{display:grid;gap:16px}
+.degree-quote{font:italic 400 clamp(23px,3vw,32px)/1.35 var(--serif);color:var(--accent);margin:28px 0 0;padding:18px 0 18px 22px;border-left:2px solid var(--hot)}
+.reflection-panel .closing-line{margin-top:18px;color:var(--mute);font-style:italic}
+.degree-panel{max-width:960px}
+@media(max-width:600px){.journey-reflection,.degree-reflection{padding:28px 0 16px}.reflection-panel{padding:23px 20px}.reflection-panel p{font-size:16px}.degree-quote{padding-left:16px}}
+
+.reflection-panel{border-radius:18px;backdrop-filter:blur(9px)}
+body.home-page .journey-card-label{font-style:italic}
